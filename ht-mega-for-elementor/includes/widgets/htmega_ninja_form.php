@@ -1224,7 +1224,7 @@ class HTMega_Elementor_Widget_Ninja_Form extends Widget_Base {
 
         $this->add_render_attribute( 'shortcode', $form_attributes );
         
-        echo do_shortcode( sprintf( '[ninja_form %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+        echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[ninja_form %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     }
 

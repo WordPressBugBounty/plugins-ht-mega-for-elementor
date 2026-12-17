@@ -774,7 +774,7 @@ class HTMega_Elementor_Widget_Caldera_Form extends Widget_Base {
         if ( !$settings['caldera_form_list'] ) {
             echo '<div class="htmega-notices"><p>'.esc_html__('Please select a Contact Form From Setting!', 'ht-mega-for-elementor').'</p></div>';
         }else{
-            echo do_shortcode( sprintf( '[caldera_form %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+            echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[caldera_form %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
         
 

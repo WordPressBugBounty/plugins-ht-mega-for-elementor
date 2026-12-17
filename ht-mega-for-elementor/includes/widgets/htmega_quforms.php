@@ -1103,7 +1103,7 @@ class HTMega_Elementor_Widget_QUforms extends Widget_Base {
                 'id' => sanitize_text_field( $settings['contact_form_list'] ),
             ];
             $this->add_render_attribute( 'shortcode', $form_attributes );
-            echo do_shortcode( sprintf( '[quform %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+            echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[quform %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
     }

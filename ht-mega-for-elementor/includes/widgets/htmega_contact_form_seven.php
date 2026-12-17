@@ -1265,7 +1265,7 @@ class HTMega_Elementor_Widget_Contact_Form_Seven extends Widget_Base {
             <div <?php echo $this->get_render_attribute_string( 'htmega_form_area_attr' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's own escaped attribute string, see get_render_attribute_string(). ?> >
                 <?php
                     if( !empty($settings['htmega_contact_form_id']) ){
-                        echo do_shortcode( '[contact-form-7  id="'. esc_attr( $settings['htmega_contact_form_id'] ) .'"]' ); 
+                        echo htmega_neutralize_shortcodes( do_shortcode( '[contact-form-7  id="'. esc_attr( $settings['htmega_contact_form_id'] ) .'"]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     }else{
                         echo '<div class="form_no_select">' .esc_html__('Please Select contact form.','ht-mega-for-elementor'). '</div>';
                     }

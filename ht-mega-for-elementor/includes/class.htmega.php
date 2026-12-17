@@ -374,6 +374,13 @@ final class HTMega_Addons_Elementor {
                 }
             }
         }
+
+        // Shared banner feed (one remote file for all HasThemes plugins).
+        if ( class_exists( 'HT_Global_Notice' ) ) {
+            foreach ( HT_Global_Notice::get_feed_notices( 'ht-mega-for-elementor' ) as $global_notice ) {
+                HasTech_Notices::set_notice( $global_notice );
+            }
+        }
     }
 
 

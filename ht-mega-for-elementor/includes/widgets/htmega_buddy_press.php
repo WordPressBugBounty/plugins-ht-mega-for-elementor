@@ -488,6 +488,8 @@ class HTMega_Elementor_Widget_Buddy_Press extends Widget_Base {
             );
         }
 
+        // Member and group names are user-controlled, so the output is buffered and guarded.
+        ob_start();
         ?>
 
         <div class="htmega_buddy_press_area">
@@ -552,6 +554,7 @@ class HTMega_Elementor_Widget_Buddy_Press extends Widget_Base {
         </div>
 
         <?php
+        echo htmega_neutralize_shortcodes( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- buffered markup from this template
 
     }
 

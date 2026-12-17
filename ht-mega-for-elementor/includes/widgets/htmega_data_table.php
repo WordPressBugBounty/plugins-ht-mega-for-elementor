@@ -1655,6 +1655,10 @@ class HTMega_Elementor_Widget_Data_Table extends Widget_Base {
         $settings   = $this->get_settings_for_display();
         $id = $this->get_id();
 
+        // Unguessable per-render ID: the DataTables init must target ONLY this
+        // widget's own table, never other markup on the page that copies its class.
+        $table_uid = 'htmega-datatable-' . $id . '-' . wp_generate_password( 12, false, false );
+
         $this->add_render_attribute( 'datatable_attr', 'class', 'htmega-table-style htmega-table-style-' . esc_attr( $settings['datatable_style'] ) );
 
         if( $settings['show_datatable_sorting'] != 'yes' ){
@@ -1663,6 +1667,11 @@ class HTMega_Elementor_Widget_Data_Table extends Widget_Base {
 
         $table_tr = array();
         $table_td = array();
+
+        // Text cells are already filtered with wp_kses_post() when built below, so
+        // they can never contain <svg>. The extra SVG tags only let icon cells keep
+        // Elementor's own icon markup ("Inline Font Icons" renders <svg><path>).
+        $cell_allowed_html = $this->get_cell_allowed_html();
 
         foreach( $settings['content_list'] as $content_row ) {
 
@@ -1703,7 +1712,7 @@ class HTMega_Elementor_Widget_Data_Table extends Widget_Base {
 
         ?>
         <div <?php echo $this->get_render_attribute_string( 'datatable_attr' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Elementor's own escaped attribute string. ?>>
-            <table class="htb-table <?php if( $settings['show_datatable_sorting'] == 'yes' ){ echo 'htmega-datatable-'.esc_attr( $id ); } ?>">
+            <table<?php if( $settings['show_datatable_sorting'] == 'yes' ){ echo ' id="' . esc_attr( $table_uid ) . '"'; } ?> class="htb-table <?php if( $settings['show_datatable_sorting'] == 'yes' ){ echo 'htmega-datatable-'.esc_attr( $id ); } ?>">
                 <?php if( $settings['header_column_list'] ): ?>
                     <thead>
                         <tr>
@@ -1724,7 +1733,7 @@ class HTMega_Elementor_Widget_Data_Table extends Widget_Base {
                                         printf('<td class="elementor-repeater-item-%1$s" %2$s>%3$s</td>',
                                             esc_attr( $table_td[$j]['content_sal_id'] ),
                                             ( $table_td[$j]['colspan'] > 1 ) ? ' colspan="'.esc_attr( $table_td[$j]['colspan']).'"' : '',
-                                            wp_kses_post( $table_td[$j]['title'] )
+                                            wp_kses( $table_td[$j]['title'], $cell_allowed_html )
                                         );
                                     endif; 
                                 endfor; 
@@ -1734,39 +1743,121 @@ class HTMega_Elementor_Widget_Data_Table extends Widget_Base {
                 </tbody>
             </table>
         </div>
-        <?php if( $settings['show_datatable_sorting'] == 'yes' ): 
+        <?php if( $settings['show_datatable_sorting'] == 'yes' ):
 
-        $display_options = '10, 25, 50, 100';
-        $show_all_num ='';
-        $show_all_text ='';
-        $default_row_number = 10;
-            if( 'yes' == $settings['custom_display_row'] && !empty( $settings['display_options'] ) ){
-                $display_options = implode(', ', array_map('intval', explode(',', $settings['display_options'])));
+            $length_values = [ 10, 25, 50, 100 ];
+            if ( 'yes' == $settings['custom_display_row'] && ! empty( $settings['display_options'] ) ) {
+                $length_values = array_map( 'intval', explode( ',', $settings['display_options'] ) );
             }
-            if( 'yes'== $settings['show_all_button'] && !empty( $settings['show_all_text'] ) ){
-                $show_all_text = " ,'".esc_html($settings['show_all_text'])."'";
-                $show_all_num =', -1';
+            $length_labels = $length_values;
+            if ( 'yes' == $settings['show_all_button'] && ! empty( $settings['show_all_text'] ) ) {
+                $length_values[] = -1;
+                // DataTables renders length labels via new Option() = plain text, never
+                // HTML, so decode entities to show "&" etc. as typed (JSON-encoded below).
+                $length_labels[] = wp_specialchars_decode( sanitize_text_field( $settings['show_all_text'] ), ENT_QUOTES );
             }
-            if(!empty($settings['default_row_number'])){
-                $default_row_number = $settings['default_row_number'];
-            }
+            $default_row_number = ! empty( $settings['default_row_number'] ) ? absint( $settings['default_row_number'] ) : 10;
+
+            // Every option is built server-side and JSON-encoded: no setting is ever
+            // concatenated into JavaScript source.
+            $datatable_options = [
+                'paging'     => ( 'yes' == $settings['show_datatable_paging'] ),
+                'searching'  => ( 'yes' == $settings['show_datatable_searching'] ),
+                'ordering'   => ( 'yes' == $settings['show_datatable_ordering'] ),
+                'info'       => ( 'yes' == $settings['show_datatable_info'] ),
+                'pageLength' => $default_row_number ? $default_row_number : 10,
+                'lengthMenu' => [ $length_values, $length_labels ],
+            ];
+            $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
             ?>
 
             <script>
                 jQuery(document).ready(function($) {
                     'use strict';
-                    $('.htmega-datatable-<?php echo esc_attr( $id ); ?>').DataTable({
-                        paging: <?php echo esc_js(( $settings['show_datatable_paging'] == 'yes' ) ? 'true' : 'false'); ?>,
-                        searching: <?php echo esc_js(( $settings['show_datatable_searching'] == 'yes' ) ? 'true' : 'false'); ?>,
-                        ordering:  <?php echo esc_js(( $settings['show_datatable_ordering'] == 'yes' ) ? 'true' : 'false'); ?>,
-                        info: <?php echo esc_js(( $settings['show_datatable_info'] == 'yes' ) ? 'true' : 'false'); ?>,
-                        pageLength: <?php echo esc_js($default_row_number ); ?>,
-                        lengthMenu: [ [<?php echo esc_js( $display_options ) . $show_all_num; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $show_all_num is a static string (', -1' or ''), no user data. ?>], [<?php echo esc_js( $display_options ) . $show_all_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $show_all_text is pre-built above with esc_html() already applied to the user value. ?>] ],
+                    // Init ONLY this widget's own table (unique, unguessable ID) — never
+                    // other markup on the page that reuses the widget's class.
+                    var tableEl = document.getElementById(<?php echo wp_json_encode( $table_uid, $json_flags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded with HEX flags. ?>);
+                    if ( ! tableEl || ! $.fn.DataTable || $.fn.dataTable.isDataTable( tableEl ) ) {
+                        return;
+                    }
+                    var $table = $( tableEl );
+                    // DataTables merges HTML5 data-* attributes of the table and its
+                    // header cells into the init options (e.g. data-language). The widget
+                    // never outputs any, so strip them so markup cannot override options.
+                    $table.add( $table.find( '> thead > tr > th' ) ).each(function() {
+                        var el = this;
+                        $.each( $.map( el.attributes, function( attr ) { return attr.name; } ), function( i, name ) {
+                            if ( 0 === name.indexOf( 'data-' ) ) {
+                                el.removeAttribute( name );
+                            }
+                        });
+                        $( el ).removeData();
                     });
-                 });
+                    $table.DataTable( <?php echo wp_json_encode( $datatable_options, $json_flags ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-encoded with HEX flags. ?> );
+                });
             </script>
         <?php endif;
     }
+    /**
+     * Allowed HTML for table cells: wp_kses_post() tags plus the SVG elements
+     * Elementor outputs for icons (inline font icons + sanitized uploaded SVGs).
+     * No event-handler attributes and no <use>/<script>/<foreignObject>.
+     */
+    private function get_cell_allowed_html() {
+        $svg_attrs = [
+            'class'             => true,
+            'id'                => true,
+            'style'             => true,
+            'role'              => true,
+            'aria-hidden'       => true,
+            'aria-label'        => true,
+            'focusable'         => true,
+            'xmlns'             => true,
+            'viewbox'           => true,
+            'width'             => true,
+            'height'            => true,
+            'fill'              => true,
+            'fill-rule'         => true,
+            'fill-opacity'      => true,
+            'clip-rule'         => true,
+            'clip-path'         => true,
+            'stroke'            => true,
+            'stroke-width'      => true,
+            'stroke-linecap'    => true,
+            'stroke-linejoin'   => true,
+            'stroke-miterlimit' => true,
+            'stroke-opacity'    => true,
+            'opacity'           => true,
+            'transform'         => true,
+            'preserveaspectratio' => true,
+            'd'                 => true,
+            'x'                 => true,
+            'y'                 => true,
+            'x1'                => true,
+            'x2'                => true,
+            'y1'                => true,
+            'y2'                => true,
+            'cx'                => true,
+            'cy'                => true,
+            'r'                 => true,
+            'rx'                => true,
+            'ry'                => true,
+            'points'            => true,
+            'offset'            => true,
+            'stop-color'        => true,
+            'stop-opacity'      => true,
+            'gradientunits'     => true,
+            'gradienttransform' => true,
+        ];
+
+        $allowed = wp_kses_allowed_html( 'post' );
+        foreach ( [ 'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'defs', 'title', 'lineargradient', 'radialgradient', 'stop', 'clippath' ] as $svg_tag ) {
+            $allowed[ $svg_tag ] = $svg_attrs;
+        }
+
+        return $allowed;
+    }
+
     public function pro_notice( $repeater,$condition_key, $array_value){
         $repeater->add_control(
             'update_pro'.$condition_key,

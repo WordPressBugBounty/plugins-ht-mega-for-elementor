@@ -461,7 +461,7 @@ $render_info_item = function( $item ) use ( $icons ) {
 					if ( $form_css_class ) {
 						$wrapper_class .= ' ' . esc_attr( $form_css_class );
 					}
-					echo '<div class="' . esc_attr( $wrapper_class ) . '">' . do_shortcode( $shortcodes[ $form_plugin ] ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
+					echo '<div class="' . esc_attr( $wrapper_class ) . '">' . htmega_neutralize_shortcodes( do_shortcode( $shortcodes[ $form_plugin ] ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput
 				} else {
 					echo '<div class="htm25-contact__form-placeholder" style="padding:24px;text-align:center;border:2px dashed var(--htm25-border-color,#ddd);border-radius:8px;color:var(--htm25-text-muted,#888);">'
 					   . esc_html__( 'Select a form plugin and form in the block settings panel.', 'ht-mega-for-elementor' )

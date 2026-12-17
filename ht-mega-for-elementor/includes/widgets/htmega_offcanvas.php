@@ -29,8 +29,9 @@ class HTMega_Elementor_Widget_Offcanvas extends Widget_Base {
         return 'https://wphtmega.com/docs/creative-widgets/off-canvas-widget/';
     }
 
+    // The panel renders sidebars and templates that differ per request, so it must never be cached.
     protected function is_dynamic_content():bool {
-		return false;
+		return true;
 	}
     protected function register_controls() {
 
@@ -544,7 +545,15 @@ class HTMega_Elementor_Widget_Offcanvas extends Widget_Base {
                 <a href="#site-menu-<?php echo esc_attr( $id ); ?>" class="canvas-closebtn site-menu-<?php echo esc_attr( $id ); ?>"><i class="fa fa-times"></i></a>
                 <?php 
                     if ( $settings['content_source'] == 'sidebar' && !empty( $settings['sidebars_id'] ) ) {
+                        // Sidebar widgets such as forms can show visitor input, and this output is parsed
+                        // for shortcodes again. Custom HTML widgets rely on that later pass for their own
+                        // shortcodes, so run those now, before the output is guarded.
+                        add_filter( 'widget_custom_html_content', 'do_shortcode', 20 );
+                        ob_start();
                         dynamic_sidebar( $settings['sidebars_id'] );
+                        $sidebar_html = ob_get_clean();
+                        remove_filter( 'widget_custom_html_content', 'do_shortcode', 20 );
+                        echo htmega_neutralize_shortcodes( $sidebar_html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     } elseif ( $settings['content_source'] == 'elementor' && !empty( $settings['template_id'] )) {
                         echo htmega_get_template_content_by_id( $settings['template_id'] ) ;// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     }

@@ -499,7 +499,7 @@ class HTMega_Elementor_Widget_Tablepress extends Widget_Base {
             ];
             $this->add_render_attribute( 'shortcode', $attributes );
 
-            echo '<div class="htmega-tablepress htb-table-responsive">'.do_shortcode( sprintf( '[table %s]', $this->get_render_attribute_string( 'shortcode' ) ) ).'</div>';
+            echo '<div class="htmega-tablepress htb-table-responsive">'.htmega_neutralize_shortcodes( do_shortcode( sprintf( '[table %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ).'</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
 

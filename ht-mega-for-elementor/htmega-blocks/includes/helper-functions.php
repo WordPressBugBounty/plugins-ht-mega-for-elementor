@@ -596,7 +596,7 @@ function htmegaBlocks_compare_button( $button_arg = array() ){
 
         if( $button_style == 1 ){
             if( class_exists('YITH_Woocompare_Frontend') ){
-                $output = do_shortcode('[yith_compare_button]');
+                $output = htmega_neutralize_shortcodes( do_shortcode('[yith_compare_button]') );
             }
         }else{
             $output = '<a title="'. esc_attr__('Add to Compare', 'ht-mega-for-elementor') .'" href="'. esc_url( $comp_link ) .'" class="htmega-compare compare" data-product_id="'. esc_attr( $product_id ) .'" rel="nofollow">'.esc_html__( 'Compare', 'ht-mega-for-elementor' ).'</a>';

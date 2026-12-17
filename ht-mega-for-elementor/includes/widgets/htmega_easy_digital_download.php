@@ -817,7 +817,7 @@ class HTMega_Elementor_Widget_Easy_Digital_Download extends Widget_Base {
 
         $this->add_render_attribute( 'shortcode', $edd_attributes );
 
-        echo do_shortcode( sprintf( '[edd_downloads %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+        echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[edd_downloads %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     }
 

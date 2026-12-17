@@ -1206,7 +1206,10 @@ class HTMega_Elementor_Widget_WPforms extends Widget_Base {
         }else{
             $show_form_title = $settings['show_form_title'];
             $show_form_description = $settings['show_form_description'];
-            echo wpforms_display(  esc_attr( $settings['contact_form_list'] ), esc_attr( $show_form_title ),  esc_attr( $show_form_description ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            // wpforms_display() prints the form itself, so buffer it. The output is parsed for shortcodes again.
+            ob_start();
+            wpforms_display(  esc_attr( $settings['contact_form_list'] ), esc_attr( $show_form_title ),  esc_attr( $show_form_description ) );
+            echo htmega_neutralize_shortcodes( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
     }

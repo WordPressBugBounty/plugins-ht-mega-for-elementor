@@ -271,7 +271,7 @@ class HTMega_Elementor_Widget_Job_Manager extends Widget_Base {
                 $jobmanager_attributes['show_more']  = false;
             }
             $this->add_render_attribute( 'shortcode', $jobmanager_attributes );
-            echo do_shortcode( sprintf( '[jobs %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+            echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[jobs %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
         // Job summary
@@ -283,7 +283,7 @@ class HTMega_Elementor_Widget_Job_Manager extends Widget_Base {
                 'width'     => absint( $settings['content_width']['size'] ) . esc_attr( $settings['content_width']['unit'] ),
             ];
             $this->add_render_attribute( 'shortcodesummary', $job_summary_atts );
-            echo do_shortcode( sprintf( '[job_summary %s]', $this->get_render_attribute_string( 'shortcodesummary' ) ) );
+            echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[job_summary %s]', $this->get_render_attribute_string( 'shortcodesummary' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
         // Job apply
@@ -296,17 +296,17 @@ class HTMega_Elementor_Widget_Job_Manager extends Widget_Base {
                 'id' => implode( ',', $sanitized_job_ids ),
             ];
             $this->add_render_attribute( 'shortcodeapplyjob', $job_apply_attributes );
-            echo do_shortcode( sprintf( '[job_apply %s]', $this->get_render_attribute_string( 'shortcodeapplyjob' ) ) );
+            echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[job_apply %s]', $this->get_render_attribute_string( 'shortcodeapplyjob' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
         // Job Post Form
         if( $settings['job_layout'] == 'jobform' ){
-            echo do_shortcode( '[submit_job_form]' );
+            echo htmega_neutralize_shortcodes( do_shortcode( '[submit_job_form]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
 
         // Job Dashboard
         if( $settings['job_layout'] == 'jobdashboard' ){
-            echo do_shortcode( '[job_dashboard]' );
+            echo htmega_neutralize_shortcodes( do_shortcode( '[job_dashboard]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
         
 

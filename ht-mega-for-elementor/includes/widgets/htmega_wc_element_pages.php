@@ -1918,7 +1918,7 @@ class HTMega_Elementor_Widget_WC_Element_Pages extends Widget_Base {
                 $html = '<div class="woocommerce">' . __( 'Your cart is currently empty.', 'ht-mega-for-elementor' ) . '</div>';
             }
 
-            echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            echo htmega_neutralize_shortcodes( $html ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     }
 
     public function render_plain_content() {

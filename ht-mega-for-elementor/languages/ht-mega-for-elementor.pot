@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: HT Mega Addons for Elementor - Elementor Widgets & "
 "Template Builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-12 10:54+0000\n"
+"POT-Creation-Date: 2026-12-17 08:22+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.9; wp-7.1.4; php-8.4.18\n"
+"X-Loco-Version: 2.8.11; wp-7.2; php-8.4.18\n"
 "X-Domain: ht-mega-for-elementor"
 
 #: includes/widgets/htmega_twitter_feed.php:1688
@@ -33,7 +33,7 @@ msgstr ""
 msgid " hours ago"
 msgstr ""
 
-#: includes/helper-function.php:1950
+#: includes/helper-function.php:1972
 msgid " is missing! Please install and activate "
 msgstr ""
 
@@ -58,7 +58,7 @@ msgstr ""
 
 #. 1: Plugin name (HTMega Addons), 2: Required plugin name (Elementor), 3: Minimum required version
 #. 1: Plugin name (HTMega Addons), 2: Required component name (PHP), 3: Minimum required version
-#: includes/class.htmega.php:469 includes/class.htmega.php:485
+#: includes/class.htmega.php:476 includes/class.htmega.php:492
 #, php-format
 msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
 msgstr ""
@@ -665,14 +665,14 @@ msgstr ""
 msgid "< 1 hr"
 msgstr ""
 
-#: includes/class.htmega.php:446
+#: includes/class.htmega.php:453
 msgid ""
 "<strong>HTMEGA Addons for Elementor</strong> requires \"<strong>"
 "Elementor</strong>\" plugin to be active. Please activate Elementor to "
 "continue."
 msgstr ""
 
-#: includes/class.htmega.php:453
+#: includes/class.htmega.php:460
 msgid ""
 "<strong>HTMEGA Addons for Elementor</strong> requires \"<strong>"
 "Elementor</strong>\" plugin to be active. Please install the Elementor "
@@ -1249,8 +1249,8 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:259
 #: includes/widgets/htmega_popover.php:655
 #: includes/widgets/htmega_popover.php:759
-#: includes/widgets/htmega_offcanvas.php:270
-#: includes/widgets/htmega_offcanvas.php:362
+#: includes/widgets/htmega_offcanvas.php:271
+#: includes/widgets/htmega_offcanvas.php:363
 #: includes/widgets/htmega_business_hours.php:391
 #: includes/widgets/htmega_panel_slider.php:599
 #: includes/widgets/htmega_image_masonry.php:266
@@ -1990,9 +1990,9 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:540
 #: includes/widgets/htmega_popover.php:626
 #: includes/widgets/htmega_popover.php:730
-#: includes/widgets/htmega_offcanvas.php:353
-#: includes/widgets/htmega_offcanvas.php:465
-#: includes/widgets/htmega_offcanvas.php:496
+#: includes/widgets/htmega_offcanvas.php:354
+#: includes/widgets/htmega_offcanvas.php:466
+#: includes/widgets/htmega_offcanvas.php:497
 #: includes/widgets/htmega_business_hours.php:221
 #: includes/widgets/htmega_business_hours.php:234
 #: includes/widgets/htmega_business_hours.php:313
@@ -2786,8 +2786,8 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:560
 #: includes/widgets/htmega_popover.php:636
 #: includes/widgets/htmega_popover.php:740
-#: includes/widgets/htmega_offcanvas.php:445
-#: includes/widgets/htmega_offcanvas.php:506
+#: includes/widgets/htmega_offcanvas.php:446
+#: includes/widgets/htmega_offcanvas.php:507
 #: includes/widgets/htmega_business_hours.php:273
 #: includes/widgets/htmega_business_hours.php:349
 #: includes/widgets/htmega_business_hours.php:477
@@ -3216,7 +3216,7 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:568
 #: includes/widgets/htmega_popover.php:644
 #: includes/widgets/htmega_popover.php:748
-#: includes/widgets/htmega_offcanvas.php:453
+#: includes/widgets/htmega_offcanvas.php:454
 #: includes/widgets/htmega_business_hours.php:281
 #: includes/widgets/htmega_business_hours.php:357
 #: includes/widgets/htmega_business_hours.php:485
@@ -3344,7 +3344,7 @@ msgstr ""
 #: includes/widgets/htmega_imagemarker.php:247
 #: includes/widgets/htmega_singlepost.php:63
 #: includes/widgets/htmega_popover.php:194
-#: includes/widgets/htmega_offcanvas.php:97
+#: includes/widgets/htmega_offcanvas.php:98
 #: includes/widgets/htmega_slider_thumb_gallery.php:62
 #: includes/widgets/htmega_special_day_banner.php:52
 #: includes/widgets/htmega_image_comparison.php:201
@@ -3716,8 +3716,8 @@ msgstr ""
 #: includes/widgets/htmega_lightbox.php:125
 #: includes/widgets/htmega_notify.php:46 includes/widgets/htmega_notify.php:306
 #: includes/widgets/htmega_popover.php:319
-#: includes/widgets/htmega_offcanvas.php:167
-#: includes/widgets/htmega_offcanvas.php:395
+#: includes/widgets/htmega_offcanvas.php:168
+#: includes/widgets/htmega_offcanvas.php:396
 #: includes/widgets/htmega_gravity_forms.php:651
 #: includes/widgets/htmega_special_day_banner.php:661
 #: includes/widgets/htmega_ninja_form.php:946
@@ -3765,7 +3765,7 @@ msgstr ""
 #: includes/widgets/htmega_instagram.php:1373
 #: includes/widgets/htmega_videoplayer.php:118
 #: includes/widgets/htmega_2025_services.php:267
-#: includes/widgets/htmega_offcanvas.php:182
+#: includes/widgets/htmega_offcanvas.php:183
 #: includes/widgets/htmega_2025_about.php:282
 msgid "Button Icon"
 msgstr ""
@@ -3829,7 +3829,7 @@ msgstr ""
 #: includes/widgets/htmega_notify.php:53
 #: includes/widgets/htmega_user_login_form.php:395
 #: includes/widgets/htmega_popover.php:70
-#: includes/widgets/htmega_offcanvas.php:173
+#: includes/widgets/htmega_offcanvas.php:174
 #: includes/widgets/htmega_2025_about.php:267
 #: includes/widgets/htmega_special_day_banner.php:163
 #: includes/widgets/htmega_special_day_banner.php:165
@@ -4199,8 +4199,8 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:267
 #: includes/widgets/htmega_popover.php:663
 #: includes/widgets/htmega_popover.php:767
-#: includes/widgets/htmega_offcanvas.php:278
-#: includes/widgets/htmega_offcanvas.php:370
+#: includes/widgets/htmega_offcanvas.php:279
+#: includes/widgets/htmega_offcanvas.php:371
 #: includes/widgets/htmega_business_hours.php:399
 #: includes/widgets/htmega_panel_slider.php:607
 #: includes/widgets/htmega_image_masonry.php:274
@@ -4817,8 +4817,8 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:457
 #: includes/widgets/htmega_popover.php:600
 #: includes/widgets/htmega_popover.php:704
-#: includes/widgets/htmega_offcanvas.php:412
-#: includes/widgets/htmega_offcanvas.php:484
+#: includes/widgets/htmega_offcanvas.php:413
+#: includes/widgets/htmega_offcanvas.php:485
 #: includes/widgets/htmega_business_hours.php:422
 #: includes/widgets/htmega_business_hours.php:517
 #: includes/widgets/htmega_business_hours.php:556
@@ -5968,7 +5968,7 @@ msgstr ""
 msgid "Display Options"
 msgstr ""
 
-#: includes/helper-function.php:287
+#: includes/helper-function.php:309
 msgid "div"
 msgstr ""
 
@@ -6231,11 +6231,11 @@ msgstr ""
 msgid "Element Space"
 msgstr ""
 
-#: includes/class.htmega.php:471 admin/include/templates_list.php:43
+#: includes/class.htmega.php:478 admin/include/templates_list.php:43
 msgid "Elementor"
 msgstr ""
 
-#: includes/class.htmega.php:447
+#: includes/class.htmega.php:454
 msgid "Elementor Activate Now"
 msgstr ""
 
@@ -6245,7 +6245,7 @@ msgid ""
 "Templates, Page Builder, Slider, Gallery, Post Grid & more."
 msgstr ""
 
-#: includes/class.htmega.php:455
+#: includes/class.htmega.php:462
 msgid "Elementor Install Now"
 msgstr ""
 
@@ -6262,7 +6262,7 @@ msgstr ""
 #: includes/widgets/htmega_scroll_navigation.php:62
 #: includes/widgets/htmega_toggle.php:85
 #: includes/widgets/htmega_blockquote.php:47
-#: includes/widgets/htmega_offcanvas.php:53
+#: includes/widgets/htmega_offcanvas.php:54
 msgid "Elementor Template"
 msgstr ""
 
@@ -6283,11 +6283,11 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/helper-function.php:594
+#: includes/helper-function.php:616
 msgid "Email Already in Use"
 msgstr ""
 
-#: includes/helper-function.php:589
+#: includes/helper-function.php:611
 msgid "Email is not valid"
 msgstr ""
 
@@ -7188,7 +7188,7 @@ msgstr ""
 msgid "Form not found"
 msgstr ""
 
-#: includes/helper-function.php:438 includes/widgets/htmega_quforms.php:43
+#: includes/helper-function.php:460 includes/widgets/htmega_quforms.php:43
 #: includes/widgets/htmega_gravity_forms.php:69
 msgid "Form Not Found!"
 msgstr ""
@@ -7451,7 +7451,7 @@ msgstr ""
 msgid "Go beyond Elementor limits and unlock endless customization options."
 msgstr ""
 
-#: includes/class.htmega.php:502
+#: includes/class.htmega.php:509
 #: admin/include/templates/library/templates.php:71
 #: admin/include/settings-panel/includes/classes/Onboarding.php:74
 #: admin/include/settings-panel/includes/classes/Admin/Menu.php:271
@@ -7608,27 +7608,27 @@ msgstr ""
 msgid "Guaranteed reliability"
 msgstr ""
 
-#: includes/helper-function.php:280
+#: includes/helper-function.php:302
 msgid "H1"
 msgstr ""
 
-#: includes/helper-function.php:281
+#: includes/helper-function.php:303
 msgid "H2"
 msgstr ""
 
-#: includes/helper-function.php:282
+#: includes/helper-function.php:304
 msgid "H3"
 msgstr ""
 
-#: includes/helper-function.php:283
+#: includes/helper-function.php:305
 msgid "H4"
 msgstr ""
 
-#: includes/helper-function.php:284
+#: includes/helper-function.php:306
 msgid "H5"
 msgstr ""
 
-#: includes/helper-function.php:285
+#: includes/helper-function.php:307
 msgid "H6"
 msgstr ""
 
@@ -7667,7 +7667,7 @@ msgstr ""
 msgid "HasThemes"
 msgstr ""
 
-#: admin/admin-init.php:162
+#: admin/admin-init.php:163
 msgid "HasThemes Stories"
 msgstr ""
 
@@ -8178,7 +8178,7 @@ msgstr ""
 #: includes/widgets/htmega_audio_player.php:1546
 #: includes/widgets/htmega_singlepost.php:441
 #: includes/widgets/htmega_popover.php:451
-#: includes/widgets/htmega_offcanvas.php:477
+#: includes/widgets/htmega_offcanvas.php:478
 #: includes/widgets/htmega_panel_slider.php:1021
 #: includes/widgets/htmega_slider_thumb_gallery.php:1050
 #: includes/widgets/htmega_image_masonry.php:533
@@ -8395,7 +8395,7 @@ msgid "HT Mega:"
 msgstr ""
 
 #. %s: feature name, e.g. "Reading Progress Bar"
-#: includes/helper-function.php:1975
+#: includes/helper-function.php:1997
 #, php-format
 msgid ""
 "HT Mega: please update HT Mega Pro to keep the %s sitewide setting working."
@@ -8406,8 +8406,8 @@ msgstr ""
 msgid "HT Menu Settings"
 msgstr ""
 
-#: includes/widgets_control.php:47 includes/class.htmega.php:470
-#: includes/class.htmega.php:486
+#: includes/widgets_control.php:47 includes/class.htmega.php:477
+#: includes/class.htmega.php:493
 #: admin/include/settings-panel/includes/classes/Admin/Menu.php:134
 #: admin/include/settings-panel/includes/classes/Admin/Menu.php:135
 msgid "HTMega Addons"
@@ -8756,7 +8756,7 @@ msgstr ""
 #: includes/widgets/htmega_service.php:176
 #: includes/widgets/htmega_button.php:117
 #: includes/widgets/htmega_contact_form_seven.php:407
-#: includes/widgets/htmega_offcanvas.php:190
+#: includes/widgets/htmega_offcanvas.php:191
 msgid "Icon Position"
 msgstr ""
 
@@ -8814,7 +8814,7 @@ msgstr ""
 #: includes/widgets/htmega_double_button.php:222
 #: includes/widgets/htmega_service.php:202
 #: includes/widgets/htmega_button.php:135
-#: includes/widgets/htmega_offcanvas.php:214
+#: includes/widgets/htmega_offcanvas.php:215
 msgid "Icon Spacing"
 msgstr ""
 
@@ -9416,7 +9416,7 @@ msgstr ""
 msgid "Invalid preset request"
 msgstr ""
 
-#: includes/helper-function.php:500 includes/helper-function.php:507
+#: includes/helper-function.php:522 includes/helper-function.php:529
 msgid "Invalid Request"
 msgstr ""
 
@@ -9436,7 +9436,7 @@ msgstr ""
 msgid "Invalid template type"
 msgstr ""
 
-#: includes/helper-function.php:478
+#: includes/helper-function.php:500
 msgid "Invalid username or password!"
 msgstr ""
 
@@ -9775,7 +9775,7 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:275
 #: includes/widgets/htmega_popover.php:671
 #: includes/widgets/htmega_popover.php:775
-#: includes/widgets/htmega_offcanvas.php:378
+#: includes/widgets/htmega_offcanvas.php:379
 #: includes/widgets/htmega_business_hours.php:407
 #: includes/widgets/htmega_panel_slider.php:615
 #: includes/widgets/htmega_image_masonry.php:282
@@ -10115,10 +10115,10 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:263
 #: includes/widgets/htmega_popover.php:659
 #: includes/widgets/htmega_popover.php:763
-#: includes/widgets/htmega_offcanvas.php:94
-#: includes/widgets/htmega_offcanvas.php:195
-#: includes/widgets/htmega_offcanvas.php:274
-#: includes/widgets/htmega_offcanvas.php:366
+#: includes/widgets/htmega_offcanvas.php:95
+#: includes/widgets/htmega_offcanvas.php:196
+#: includes/widgets/htmega_offcanvas.php:275
+#: includes/widgets/htmega_offcanvas.php:367
 #: includes/widgets/htmega_business_hours.php:395
 #: includes/widgets/htmega_panel_slider.php:603
 #: includes/widgets/htmega_slider_thumb_gallery.php:63
@@ -10259,7 +10259,7 @@ msgstr ""
 
 #: includes/widgets/htmega_twitter_feed.php:643
 #: includes/widgets/htmega_user_login_form.php:815
-#: includes/widgets/htmega_offcanvas.php:318
+#: includes/widgets/htmega_offcanvas.php:319
 #: extensions/ht-builder/widgets/bl_post_archive.php:527
 msgid "Link Color"
 msgstr ""
@@ -10269,7 +10269,7 @@ msgid "Link for the Author Name and Image"
 msgstr ""
 
 #: includes/widgets/htmega_user_login_form.php:830
-#: includes/widgets/htmega_offcanvas.php:329
+#: includes/widgets/htmega_offcanvas.php:330
 msgid "Link Hover Color"
 msgstr ""
 
@@ -10407,7 +10407,7 @@ msgstr ""
 msgid "Login Header Title"
 msgstr ""
 
-#: includes/helper-function.php:481
+#: includes/helper-function.php:503
 msgid "Login Successfully"
 msgstr ""
 
@@ -11561,7 +11561,7 @@ msgstr ""
 msgid "No Comments"
 msgstr ""
 
-#: includes/helper-function.php:360
+#: includes/helper-function.php:382
 msgid "No contact form found"
 msgstr ""
 
@@ -11641,7 +11641,7 @@ msgstr ""
 msgid "Nonce verification failed!"
 msgstr ""
 
-#: includes/helper-function.php:377 includes/widgets/htmega_tabs.php:83
+#: includes/helper-function.php:399 includes/widgets/htmega_tabs.php:83
 #: includes/widgets/htmega_scroll_image.php:82
 #: includes/widgets/htmega_scroll_image.php:511
 #: includes/widgets/htmega_pricing_list_view.php:249
@@ -11764,7 +11764,7 @@ msgstr ""
 #: includes/widgets/htmega_audio_player.php:1508
 #: includes/widgets/htmega_singlepost.php:343
 #: includes/widgets/htmega_popover.php:329
-#: includes/widgets/htmega_offcanvas.php:405
+#: includes/widgets/htmega_offcanvas.php:406
 #: includes/widgets/htmega_panel_slider.php:808
 #: includes/widgets/htmega_panel_slider.php:1100
 #: includes/widgets/htmega_slider_thumb_gallery.php:877
@@ -11971,20 +11971,20 @@ msgid "Off"
 msgstr ""
 
 #: includes/widgets/htmega_offcanvas.php:13
-#: includes/widgets/htmega_offcanvas.php:40
-#: includes/widgets/htmega_offcanvas.php:175
+#: includes/widgets/htmega_offcanvas.php:41
+#: includes/widgets/htmega_offcanvas.php:176
 msgid "Offcanvas"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:135
+#: includes/widgets/htmega_offcanvas.php:136
 msgid "Offcanvas Height"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:89
+#: includes/widgets/htmega_offcanvas.php:90
 msgid "Offcanvas Position"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:105
+#: includes/widgets/htmega_offcanvas.php:106
 msgid "Offcanvas Width"
 msgstr ""
 
@@ -12271,7 +12271,7 @@ msgstr ""
 msgid "Override Title"
 msgstr ""
 
-#: includes/helper-function.php:286
+#: includes/helper-function.php:308
 msgid "p"
 msgstr ""
 
@@ -12516,8 +12516,8 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:435
 #: includes/widgets/htmega_popover.php:612
 #: includes/widgets/htmega_popover.php:716
-#: includes/widgets/htmega_offcanvas.php:340
-#: includes/widgets/htmega_offcanvas.php:432
+#: includes/widgets/htmega_offcanvas.php:341
+#: includes/widgets/htmega_offcanvas.php:433
 #: includes/widgets/htmega_business_hours.php:259
 #: includes/widgets/htmega_business_hours.php:335
 #: includes/widgets/htmega_business_hours.php:463
@@ -12677,7 +12677,7 @@ msgstr ""
 msgid "Password Label"
 msgstr ""
 
-#: includes/helper-function.php:581
+#: includes/helper-function.php:603
 msgid "Password length must be greater than 5"
 msgstr ""
 
@@ -12772,7 +12772,7 @@ msgstr ""
 msgid "Photoshop"
 msgstr ""
 
-#: includes/class.htmega.php:487
+#: includes/class.htmega.php:494
 msgid "PHP"
 msgstr ""
 
@@ -14013,10 +14013,10 @@ msgstr ""
 #: includes/widgets/htmega_popover.php:271
 #: includes/widgets/htmega_popover.php:667
 #: includes/widgets/htmega_popover.php:771
-#: includes/widgets/htmega_offcanvas.php:95
-#: includes/widgets/htmega_offcanvas.php:199
-#: includes/widgets/htmega_offcanvas.php:282
-#: includes/widgets/htmega_offcanvas.php:374
+#: includes/widgets/htmega_offcanvas.php:96
+#: includes/widgets/htmega_offcanvas.php:200
+#: includes/widgets/htmega_offcanvas.php:283
+#: includes/widgets/htmega_offcanvas.php:375
 #: includes/widgets/htmega_business_hours.php:403
 #: includes/widgets/htmega_panel_slider.php:611
 #: includes/widgets/htmega_slider_thumb_gallery.php:61
@@ -14431,7 +14431,7 @@ msgstr ""
 msgid "Security Hardening"
 msgstr ""
 
-#: includes/helper-function.php:906
+#: includes/helper-function.php:928
 #: includes/widgets/htmega_wc_element_pages.php:51
 msgid "Select"
 msgstr ""
@@ -14485,7 +14485,7 @@ msgstr ""
 msgid "Select File"
 msgstr ""
 
-#: includes/helper-function.php:428 includes/widgets/htmega_caldera_form.php:69
+#: includes/helper-function.php:450 includes/widgets/htmega_caldera_form.php:69
 #: includes/widgets/htmega_2025_contact.php:210
 #: includes/widgets/htmega_wpforms.php:96
 #: includes/widgets/htmega_quforms.php:36
@@ -14515,7 +14515,7 @@ msgstr ""
 msgid "Select Post Type"
 msgstr ""
 
-#: includes/helper-function.php:219 includes/widgets/htmega_offcanvas.php:75
+#: includes/helper-function.php:219 includes/widgets/htmega_offcanvas.php:76
 msgid "Select Sidebar"
 msgstr ""
 
@@ -14525,7 +14525,7 @@ msgstr ""
 msgid "Select Slider"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:47
+#: includes/widgets/htmega_offcanvas.php:48
 msgid "Select Source"
 msgstr ""
 
@@ -14534,7 +14534,7 @@ msgstr ""
 msgid "Select Table"
 msgstr ""
 
-#: includes/helper-function.php:134 includes/widgets/htmega_offcanvas.php:61
+#: includes/helper-function.php:134 includes/widgets/htmega_offcanvas.php:62
 #: extensions/ht-menu/menu/helper_function.php:19
 msgid "Select Template"
 msgstr ""
@@ -14739,7 +14739,7 @@ msgstr ""
 msgid "Set the active item index. Default 1"
 msgstr ""
 
-#: includes/class.htmega.php:499 includes/widgets/htmega_scroll_image.php:268
+#: includes/class.htmega.php:506 includes/widgets/htmega_scroll_image.php:268
 #: extensions/ht-menu/menu/templates.php:40
 #: extensions/ht-builder/widgets/bl_post_archive.php:42
 #: admin/include/settings-panel/includes/classes/Admin/Menu.php:153
@@ -15163,7 +15163,7 @@ msgstr ""
 msgid "Side-by-Side Cards"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:52
+#: includes/widgets/htmega_offcanvas.php:53
 msgid "Sidebar"
 msgstr ""
 
@@ -15468,7 +15468,7 @@ msgstr ""
 msgid "something great"
 msgstr ""
 
-#: includes/helper-function.php:537
+#: includes/helper-function.php:559
 msgid "Something is wrong please check again!"
 msgstr ""
 
@@ -15489,11 +15489,11 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: includes/helper-function.php:565
+#: includes/helper-function.php:587
 msgid "Sorry, that username already exists!"
 msgstr ""
 
-#: includes/helper-function.php:572
+#: includes/helper-function.php:594
 msgid "Sorry, the username you entered is not valid"
 msgstr ""
 
@@ -15544,7 +15544,7 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: includes/helper-function.php:288
+#: includes/helper-function.php:310
 msgid "span"
 msgstr ""
 
@@ -15776,7 +15776,7 @@ msgstr ""
 #: includes/widgets/htmega_imagemarker.php:143
 #: includes/widgets/htmega_singlepost.php:43
 #: includes/widgets/htmega_popover.php:251
-#: includes/widgets/htmega_offcanvas.php:299
+#: includes/widgets/htmega_offcanvas.php:300
 #: includes/widgets/htmega_panel_slider.php:60
 #: includes/widgets/htmega_image_masonry.php:54
 #: includes/widgets/htmega_booked_calender.php:51
@@ -16129,7 +16129,7 @@ msgstr ""
 msgid "Successfully data saved"
 msgstr ""
 
-#: includes/helper-function.php:540
+#: includes/helper-function.php:562
 msgid "Successfully Register"
 msgstr ""
 
@@ -16179,7 +16179,7 @@ msgstr ""
 msgid "Surfingbird"
 msgstr ""
 
-#: includes/widgets/htmega_offcanvas.php:239
+#: includes/widgets/htmega_offcanvas.php:240
 msgid "SVG Icon Size"
 msgstr ""
 
@@ -16471,7 +16471,7 @@ msgstr ""
 msgid "Template name is required"
 msgstr ""
 
-#: includes/helper-function.php:1364
+#: includes/helper-function.php:1386
 msgid "Template not published or does not exist"
 msgstr ""
 
@@ -16639,7 +16639,7 @@ msgstr ""
 #: includes/widgets/htmega_user_login_form.php:1035
 #: includes/widgets/htmega_user_login_form.php:1153
 #: includes/widgets/htmega_2025_testimonials.php:303
-#: includes/widgets/htmega_offcanvas.php:307
+#: includes/widgets/htmega_offcanvas.php:308
 #: includes/widgets/htmega_2025_about.php:341
 #: includes/widgets/htmega_2025_about.php:605
 #: includes/widgets/htmega_booked_calender.php:438
@@ -16818,7 +16818,7 @@ msgid "These words will be styled with the accent color/gradient."
 msgstr ""
 
 #. %s: List of supported HTML tags
-#: includes/helper-function.php:869
+#: includes/helper-function.php:891
 #, php-format
 msgid "This input field supports the following HTML tags: %1$s"
 msgstr ""
@@ -17224,7 +17224,7 @@ msgid "To"
 msgstr ""
 
 #. %s: minimum required HT Mega Pro version number
-#: includes/class.htmega.php:392
+#: includes/class.htmega.php:399
 #, php-format
 msgid ""
 "To ensure smooth functionality of <strong>HT MEGA Addons for "
@@ -17329,7 +17329,7 @@ msgstr ""
 #: includes/widgets/htmega_imagemarker.php:243
 #: includes/widgets/htmega_singlepost.php:62
 #: includes/widgets/htmega_popover.php:193
-#: includes/widgets/htmega_offcanvas.php:96
+#: includes/widgets/htmega_offcanvas.php:97
 #: includes/widgets/htmega_slider_thumb_gallery.php:64
 #: includes/widgets/htmega_special_day_banner.php:50
 #: includes/widgets/htmega_image_comparison.php:199
@@ -17697,7 +17697,7 @@ msgstr ""
 msgid "Upgrade To PRO"
 msgstr ""
 
-#: admin/admin-init.php:85 admin/admin-init.php:86
+#: admin/admin-init.php:86 admin/admin-init.php:87
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -17706,8 +17706,8 @@ msgid "Upgrade To PRO "
 msgstr ""
 
 #. 1: Opening strong and anchor tags for Pro Version link, 2: Closing anchor and strong tags
-#: includes/helper-function.php:1019
-#: includes/widgets/htmega_data_table.php:1776
+#: includes/helper-function.php:1041
+#: includes/widgets/htmega_data_table.php:1867
 #: includes/widgets/htmega_user_login_form.php:579
 #: includes/widgets/htmega_user_login_form.php:1679
 #: includes/widgets/htmega_imagemarker.php:1216
@@ -17752,7 +17752,7 @@ msgstr ""
 msgid "User Name Style"
 msgstr ""
 
-#: includes/helper-function.php:511
+#: includes/helper-function.php:533
 msgid "User registration is currently not allowed."
 msgstr ""
 
@@ -17779,11 +17779,11 @@ msgstr ""
 msgid "Username Placeholder"
 msgstr ""
 
-#: includes/helper-function.php:559
+#: includes/helper-function.php:581
 msgid "Username too short. At least 4 characters is required"
 msgstr ""
 
-#: includes/helper-function.php:553
+#: includes/helper-function.php:575
 msgid "Username, Password and E-Mail are required"
 msgstr ""
 
@@ -18054,7 +18054,7 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: includes/helper-function.php:600
+#: includes/helper-function.php:622
 msgid "Website is not a valid URL"
 msgstr ""
 

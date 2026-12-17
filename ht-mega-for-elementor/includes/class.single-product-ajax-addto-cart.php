@@ -45,12 +45,11 @@ class Single_Product_Ajax_Add_To_Cart{
         $quantity          = ( null === $quantity_input || '' === $quantity_input ) ? 1 : wc_stock_amount( wp_unslash( $quantity_input ) );
         $variation_id      = ! empty( $product_info['variation_id'] ) ? absint( $product_info['variation_id'] ) : 0;
 
-        $variations = array();
-        if ( ! empty( $product_info['variations'] ) && is_array( $product_info['variations'] ) ) {
-            foreach ( $product_info['variations'] as $vk => $vv ) {
-                $variations[ sanitize_title( wp_unslash( (string) $vk ) ) ] = sanitize_text_field( wp_unslash( (string) $vv ) );
-            }
-        }
+        $variations = $this->get_valid_variations(
+            $product_id,
+            $variation_id,
+            isset( $product_info['variations'] ) ? $product_info['variations'] : array()
+        );
 
         $passed_validation = apply_filters( 'woocommerce_add_to_cart_validation', true, $product_id, $quantity, $variation_id, $variations );
         $product_status    = get_post_status( $product_id );
@@ -72,6 +71,83 @@ class Single_Product_Ajax_Add_To_Cart{
     }
 
     /**
+     * Keep only the posted attributes that belong to the variation being added.
+     *
+     * WooCommerce saves every key and value of the cart variation array as order
+     * item meta and prints it on the admin order screen. So unknown keys (e.g.
+     * `_reduced_stock`) and values the product does not offer must never reach
+     * the cart. Products without a variation always get an empty array.
+     *
+     * @param int   $product_id   Posted product ID.
+     * @param int   $variation_id Posted variation ID.
+     * @param mixed $posted       Posted variation attributes.
+     * @return array<string, string>
+     */
+    private function get_valid_variations( $product_id, $variation_id, $posted ) {
+        if ( empty( $posted ) || ! is_array( $posted ) ) {
+            return array();
+        }
+
+        // The variation ID may also arrive as the product ID.
+        $variation = wc_get_product( $variation_id ? $variation_id : $product_id );
+
+        if ( ! $variation instanceof \WC_Product_Variation ) {
+            return array();
+        }
+
+        if ( $variation_id && $variation_id !== $product_id && $variation->get_parent_id() !== $product_id ) {
+            return array();
+        }
+
+        $parent = wc_get_product( $variation->get_parent_id() );
+
+        if ( ! $parent instanceof \WC_Product ) {
+            return array();
+        }
+
+        // The parent's variation attributes, keyed in `attribute_{name}` form.
+        $attributes = array();
+        foreach ( $parent->get_attributes() as $attribute ) {
+            if ( $attribute instanceof \WC_Product_Attribute && $attribute->get_variation() ) {
+                $attributes[ 'attribute_' . sanitize_title( $attribute->get_name() ) ] = $attribute;
+            }
+        }
+
+        // The variation's own values. An empty value means "any" option.
+        $allowed    = $variation->get_variation_attributes();
+        $variations = array();
+
+        foreach ( $posted as $key => $value ) {
+            $key = sanitize_title( wp_unslash( (string) $key ) );
+
+            if ( ! is_scalar( $value ) || 0 !== strpos( $key, 'attribute_' ) || ! isset( $allowed[ $key ], $attributes[ $key ] ) ) {
+                continue;
+            }
+
+            // WooCommerce drops the prefix when saving, so the remaining name must not look like internal meta.
+            if ( 0 === strpos( substr( $key, strlen( 'attribute_' ) ), '_' ) ) {
+                continue;
+            }
+
+            // Normalize the value the same way WC_Cart::add_to_cart() does.
+            $value = $attributes[ $key ]->is_taxonomy()
+                ? sanitize_title( (string) $value )
+                : html_entity_decode( wc_clean( (string) $value ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+
+            // Only an exact match with an option of this product is kept.
+            $options = '' !== $allowed[ $key ]
+                ? array( $allowed[ $key ] )
+                : $attributes[ $key ]->get_slugs();
+
+            if ( in_array( $value, array_map( 'strval', $options ), true ) ) {
+                $variations[ $key ] = $value;
+            }
+        }
+
+        return $variations;
+    }
+
+    /**
      * @param array<string, mixed> $product_info Posted fields.
      */
     private function grouped_product_add($product_info){
@@ -86,6 +162,11 @@ class Single_Product_Ajax_Add_To_Cart{
         $product            = wc_get_product( $product_id );
         $grouped_product_ids = ! empty( $product_info['grouped_product_id'] )
             ? array_filter( array_map( 'absint', explode( ',', sanitize_text_field( wp_unslash( (string) $product_info['grouped_product_id'] ) ) ) ) )
+            : array();
+        // Only children of the posted grouped product can be added. Keys are
+        // preserved, so each ID stays paired with its quantity.
+        $grouped_product_ids = $product instanceof \WC_Product_Grouped
+            ? array_intersect( $grouped_product_ids, array_map( 'absint', $product->get_children() ) )
             : array();
         if ( ! empty( $product_qunatites ) && ! empty( $grouped_product_ids ) ) {
             foreach ( $grouped_product_ids as $key => $children_id ){

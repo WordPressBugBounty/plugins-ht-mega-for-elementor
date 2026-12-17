@@ -5,22 +5,25 @@
  * Plugin URI: 	https://wphtmega.com/
  * Author: 		HasThemes
  * Author URI: 	https://hasthemes.com/
- * Version: 	3.2.10
+ * Version: 	3.2.11
  * License:     GPL2
  * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: ht-mega-for-elementor
  * Domain Path: /languages
- * Elementor tested up to: 4.4.2
- * Elementor Pro tested up to: 4.4.2
+ * Elementor tested up to: 4.4.3
+ * Elementor Pro tested up to: 4.4.3
  * Requires Plugins: elementor
 */
 if( ! defined( 'ABSPATH' ) ) exit(); // Exit if accessed directly
-define( 'HTMEGA_VERSION', '3.2.10' );
+define( 'HTMEGA_VERSION', '3.2.11' );
 define( 'HTMEGA_ADDONS_PL_ROOT', __FILE__ );
 define( 'HTMEGA_ADDONS_PL_URL', plugins_url( '/', HTMEGA_ADDONS_PL_ROOT ) );
 define( 'HTMEGA_ADDONS_PL_PATH', plugin_dir_path( HTMEGA_ADDONS_PL_ROOT ) );
 define( 'HTMEGA_ADDONS_PLUGIN_BASE', plugin_basename( HTMEGA_ADDONS_PL_ROOT ) );
 
+
+// Shortcode output guard (also used by the Gutenberg block renderers).
+require_once ( HTMEGA_ADDONS_PL_PATH.'includes/shortcode-guard.php' );
 
 /**
  * Gutenberg Blocks

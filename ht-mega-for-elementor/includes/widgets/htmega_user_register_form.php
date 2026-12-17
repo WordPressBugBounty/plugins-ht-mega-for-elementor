@@ -2626,7 +2626,7 @@ class HTMega_Elementor_Widget_User_Register_Form extends Widget_Base {
                         sprintf(
                             /* translators: 1: user's display name, 2: logout URL */
                             esc_html__( 'You are logged in as %1$s (%2$s)', 'ht-mega-for-elementor' ),
-                            esc_html( $current_user->display_name ),
+                            htmega_neutralize_shortcodes( esc_html( $current_user->display_name ) ),
                             '<a href="' . esc_url( $logout_url ) . '">' . esc_html__( 'Logout', 'ht-mega-for-elementor' ) . '</a>'
                         ) .
                     '</div>';
@@ -3432,7 +3432,7 @@ class HTMega_Elementor_Widget_User_Register_Form extends Widget_Base {
                                 if ( msg.registerauth == true ){
                                     $('#htmega_message_<?php echo esc_attr( $id ); ?>').html('<div class="htmega_success_msg alert alert-success">'+ msg.message +'</div>').fadeIn();
                                     if( redirect === 'yes' ){
-                                        document.location.href = '<?php echo esc_url( $redirect_url ); ?>';
+                                        document.location.href = '<?php echo str_replace( array( '[', ']' ), array( '%5B', '%5D' ), esc_url( $redirect_url ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>';
                                     }
                                 }else{
                                     $('#htmega_message_<?php echo esc_attr( $id ); ?>').html('<div class="htmega_invalid_msg alert alert-danger">'+ msg.message +'</div>').fadeIn();

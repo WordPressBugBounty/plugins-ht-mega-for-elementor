@@ -566,7 +566,7 @@ class HTMega_Elementor_Widget_Mailchimp_Wp extends Widget_Base {
             <?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_render_attribute_string() is Elementor core and returns pre-escaped attribute output. ?>
             <div <?php echo $this->get_render_attribute_string( 'mailchimp_area_attr' ); ?> >
                 <div class="htmega-input-box">
-                    <?php echo do_shortcode( '[mc4wp_form  id="'. esc_attr( $settings['htmega_mailchimp_id'] ) . '"]' ); ?>
+                    <?php echo htmega_neutralize_shortcodes( do_shortcode( '[mc4wp_form  id="'. esc_attr( $settings['htmega_mailchimp_id'] ) . '"]' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
                 </div>
             </div>
         <?php

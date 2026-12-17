@@ -1026,7 +1026,7 @@ class HTMega_Elementor_Widget_Booked_Calender extends Widget_Base {
         ];
         $this->add_render_attribute( 'shortcode', $calender_attributes );
         
-        echo do_shortcode( sprintf( '[booked-calendar %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+        echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[booked-calendar %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     }
 

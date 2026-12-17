@@ -340,7 +340,10 @@ class Bl_Post_Comments_ELement extends Widget_Base {
                     </span>
                 <?php
             }else{
+                // Comments are written by visitors and the output is parsed for shortcodes again.
+                ob_start();
                 comments_template();
+                echo htmega_neutralize_shortcodes( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             }
         }
     }

@@ -2142,7 +2142,7 @@ class HTMega_Elementor_Widget_Contact_2025 extends Widget_Base {
 			$wrapper_class .= ' ' . esc_attr( $css_class );
 		}
 
-		return '<div class="' . $wrapper_class . '">' . do_shortcode( $shortcodes[ $plugin ] ) . '</div>';
+		return '<div class="' . $wrapper_class . '">' . htmega_neutralize_shortcodes( do_shortcode( $shortcodes[ $plugin ] ) ) . '</div>';
 	}
 
 	/**

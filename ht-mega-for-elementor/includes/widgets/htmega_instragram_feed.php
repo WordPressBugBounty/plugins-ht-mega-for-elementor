@@ -238,7 +238,7 @@ class HTMega_Elementor_Widget_Instragram_Feed extends Widget_Base {
 
         $this->add_render_attribute( 'shortcode', $instagram_attributes );
 
-        echo do_shortcode( sprintf( '[instagram-feed %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+        echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[instagram-feed %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     }
 

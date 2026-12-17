@@ -558,7 +558,7 @@ class HTMega_Elementor_Widget_WC_Categories extends Widget_Base {
 
         $this->add_render_attribute( 'shortcode', $category_attributes );
 
-        echo do_shortcode( sprintf( '[product_categories %s]', $this->get_render_attribute_string( 'shortcode' ) ) );
+        echo htmega_neutralize_shortcodes( do_shortcode( sprintf( '[product_categories %s]', $this->get_render_attribute_string( 'shortcode' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
     }
 
